@@ -5,36 +5,36 @@ Streetlight:
       description: The mailing address
       properties:
         addressCountry:
-          description: 'The country. For example, Spain'
+          description: The country. For example, Spain
           type: string
           x-ngsi:
             model: https://schema.org/addressCountry
             type: Property
         addressLocality:
-          description: 'The locality in which the street address is, and which is in the region'
+          description: The locality in which the street address is, and which is in the region
           type: string
           x-ngsi:
             model: https://schema.org/addressLocality
             type: Property
         addressRegion:
-          description: 'The region in which the locality is, and which is in the country'
+          description: The region in which the locality is, and which is in the country
           type: string
           x-ngsi:
             model: https://schema.org/addressRegion
             type: Property
         district:
-          description: 'A district is a type of administrative division that, in some countries, is managed by the local government'
+          description: A district is a type of administrative division that, in some countries, is managed by the local government
           type: string
           x-ngsi:
             type: Property
         postOfficeBoxNumber:
-          description: 'The post office box number for PO box addresses. For example, 03578'
+          description: The post office box number for PO box addresses. For example, 03578
           type: string
           x-ngsi:
             model: https://schema.org/postOfficeBoxNumber
             type: Property
         postalCode:
-          description: 'The postal code. For example, 24004'
+          description: The postal code. For example, 24004
           type: string
           x-ngsi:
             model: https://schema.org/https://schema.org/postalCode
@@ -62,7 +62,10 @@ Streetlight:
     annotations:
       description: Annotations about the item
       items:
+        description: Eventy element in the annotations
         type: string
+        x-ngsi:
+          type: Property
       type: array
       x-ngsi:
         model: https://schema.org/Text
@@ -158,7 +161,7 @@ Streetlight:
             model: https://schema.org/Text
             type: Property
         deviceBatteryStatus:
-          description: 'Gives the Battery charging status of the reporting device(Connected, Disconnected)'
+          description: Gives the Battery charging status of the reporting device(Connected, Disconnected)
           type: string
           x-ngsi:
             model: https://schema.org/Text
@@ -170,28 +173,28 @@ Streetlight:
             model: https://schema.org/Text
             type: Property
         deviceModel:
-          description: 'Describes the information of the device, sensor or system in consideration'
+          description: Describes the information of the device, sensor or system in consideration
           properties:
             brandName:
-              description: 'Name of the brand associated with an entity, e.g., sensor, device etc'
+              description: Name of the brand associated with an entity, e.g., sensor, device etc
               type: string
               x-ngsi:
                 model: https://schema.org/Text
                 type: Property
             manufacturerName:
-              description: 'Name of the manufacturer associated with an entity, e.g., sensor, device etc'
+              description: Name of the manufacturer associated with an entity, e.g., sensor, device etc
               type: string
               x-ngsi:
                 model: https://schema.org/Text
                 type: Property
             modelName:
-              description: 'Name of a specific model associated with an entity, e.g., sensor, device etc'
+              description: Name of a specific model associated with an entity, e.g., sensor, device etc
               type: string
               x-ngsi:
                 model: https://schema.org/Text
                 type: Property
             modelURL:
-              description: 'URL providing further information of a specific model associated with an entity, e.g., sensor, device etc'
+              description: URL providing further information of a specific model associated with an entity, e.g., sensor, device etc
               type: string
               x-ngsi:
                 model: https://schema.org/Text
@@ -224,11 +227,11 @@ Streetlight:
         type: Property
     feederID:
       anyOf:
-        - description: ""
+        - description: ''
           type: string
           x-ngsi:
             type: Property
-        - description: ""
+        - description: ''
           format: uri
           type: string
           x-ngsi:
@@ -260,7 +263,7 @@ Streetlight:
             type: Property
       description: Unique identifier of the entity
       x-ngsi:
-        type: Property
+        type: Relationship
     illuminanceLevel:
       description: Relative illuminance level setting. A number between 0 and 1
       maximum: 1
@@ -292,20 +295,26 @@ Streetlight:
       x-ngsi:
         type: Property
     location:
-      description: 'Geojson reference to the item. It can be Point, LineString, Polygon, MultiPoint, MultiLineString or MultiPolygon'
+      description: Geojson reference to the item. It can be Point, LineString, Polygon, MultiPoint, MultiLineString or MultiPolygon
       oneOf:
         - description: Geojson reference to the item. Point
           properties:
             bbox:
+              description: BBox of the  Point
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the Point
               items:
                 type: number
               minItems: 2
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - Point
@@ -320,11 +329,15 @@ Streetlight:
         - description: Geojson reference to the item. LineString
           properties:
             bbox:
+              description: BBox coordinates of the LineString
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the LineString
               items:
                 items:
                   type: number
@@ -332,6 +345,8 @@ Streetlight:
                 type: array
               minItems: 2
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - LineString
@@ -346,11 +361,15 @@ Streetlight:
         - description: Geojson reference to the item. Polygon
           properties:
             bbox:
+              description: BBox coordinates of the Polygon
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the Polygon
               items:
                 items:
                   items:
@@ -360,6 +379,8 @@ Streetlight:
                 minItems: 4
                 type: array
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - Polygon
@@ -374,17 +395,23 @@ Streetlight:
         - description: Geojson reference to the item. MultiPoint
           properties:
             bbox:
+              description: BBox coordinates of the LineString
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the MulitPoint
               items:
                 items:
                   type: number
                 minItems: 2
                 type: array
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - MultiPoint
@@ -399,11 +426,15 @@ Streetlight:
         - description: Geojson reference to the item. MultiLineString
           properties:
             bbox:
+              description: BBox coordinates of the LineString
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the MultiLineString
               items:
                 items:
                   items:
@@ -413,6 +444,8 @@ Streetlight:
                 minItems: 2
                 type: array
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - MultiLineString
@@ -432,6 +465,7 @@ Streetlight:
               minItems: 4
               type: array
             coordinates:
+              description: Coordinates of the MultiPolygon
               items:
                 items:
                   items:
@@ -443,6 +477,8 @@ Streetlight:
                   type: array
                 type: array
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - MultiPolygon
@@ -457,7 +493,7 @@ Streetlight:
       x-ngsi:
         type: GeoProperty
     locationCategory:
-      description: 'Category of the location where the streetlight is placed. Enum:''bridge, centralIsland, facade, garden, park, parking, pedestrianPath, playground, road, sidewalk, tunnel'''
+      description: Category of the location where the streetlight is placed. Enum:'bridge, centralIsland, facade, garden, park, parking, pedestrianPath, playground, road, sidewalk, tunnel'
       enum:
         - bridge
         - centralIsland
@@ -501,10 +537,10 @@ Streetlight:
             model: https://schema.org/Text
             type: Property
         ulbName:
-          description: ""
+          description: ''
           type: string
           x-ngsi:
-            model: 'https://schema.org/Text.Name of the Urban Local Body corresponding to this observation'
+            model: https://schema.org/Text.Name of the Urban Local Body corresponding to this observation
             type: Property
         wardNum:
           description: Ward number corresponding to this observation
@@ -552,7 +588,7 @@ Streetlight:
               type: Property
         description: Unique identifier of the entity
         x-ngsi:
-          type: Property
+          type: Relationship
       type: array
       x-ngsi:
         type: Property
@@ -575,7 +611,7 @@ Streetlight:
         model: https://schema.org/Number
         type: Property
     powerState:
-      description: 'Streetlight''s power state. Enum:''bootingUp, low, off, on'''
+      description: Streetlight's power state. Enum:'bootingUp, low, off, on'
       enum:
         - bootingUp
         - low
@@ -620,7 +656,7 @@ Streetlight:
           type: string
           x-ngsi:
             type: Property
-      description: 'If this streetlight is individually controlled, reference to the control cabinet in charge of'
+      description: If this streetlight is individually controlled, reference to the control cabinet in charge of
       x-ngsi:
         type: Relationship
     refStreetlightGroup:
@@ -637,7 +673,7 @@ Streetlight:
           type: string
           x-ngsi:
             type: Property
-      description: 'Streetlight''s group, if this streetlight belongs to any group'
+      description: Streetlight's group, if this streetlight belongs to any group
       x-ngsi:
         type: Relationship
     refStreetlightModel:
@@ -670,12 +706,12 @@ Streetlight:
       x-ngsi:
         type: Property
     source:
-      description: 'A sequence of characters giving the original source of the entity data as a URL. Recommended to be the fully qualified domain name of the source provider, or the URL to the source object'
+      description: A sequence of characters giving the original source of the entity data as a URL. Recommended to be the fully qualified domain name of the source provider, or the URL to the source object
       type: string
       x-ngsi:
         type: Property
     status:
-      description: 'The overall status of this street light. Enum:''brokenLantern, columnIssue, defectiveLamp, ok'''
+      description: The overall status of this street light. Enum:'brokenLantern, columnIssue, defectiveLamp, ok'
       enum:
         - brokenLantern
         - columnIssue
@@ -709,8 +745,8 @@ Streetlight:
     - location
     - status
   type: object
-  x-derived-from: ""
-  x-disclaimer: 'Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2024 Contributors to Smart Data Models Program'
+  x-derived-from: ''
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
   x-license-url: https://github.com/smart-data-models/dataModel.Streetlighting/blob/master/Streetlight/LICENSE.md
   x-model-schema: https://smart-data-models.github.io/dataModel.Streetlighting/Streetlight/schema.json
   x-model-tags: IUDX

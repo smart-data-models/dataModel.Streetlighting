@@ -1,52 +1,161 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    StreetlightControlCabinet: 
-      $ref: "https://smart-data-models.github.io/dataModel.Streetlighting/StreetlightControlCabinet/model.yaml#/StreetlightControlCabinet"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Streetlighting/StreetlightControlCabinet/swagger.yaml
 info:
-  description:  |
-    A Streetlight control cabinet
   title: StreetlightControlCabinet
-  version: "0.1.0"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - StreetlightControlCabinet
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Streetlighting/StreetlightControlCabinet/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Streetlighting/StreetlightControlCabinet/examples/example-normalized.jsonld"
+  description: A Streetlight control cabinet
+  version: 0.1.0
+externalDocs:
+  description: StreetlightControlCabinet data model
+  url: https://github.com/smart-data-models/dataModel.Streetlighting/tree/master/StreetlightControlCabinet
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getStreetlightControlCabinetEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - StreetlightControlCabinet
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/StreetlightControlCabinet'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Streetlighting/StreetlightControlCabinet/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:StreetlightControlCabinet:streetlightcontrolcabinet:A45HGJK
+                    type: StreetlightControlCabinet
+                    brandName: Siemens
+                    compliantWith:
+                    - IP54
+                    cupboardMadeOf: plastic
+                    dateLastProgramming: '2016-07-08T16:04:30.201Z'
+                    dateMeteringStarted: '2013-07-07T15:05:59.408Z'
+                    energyConsumed: 162456
+                    intensityR: 20.1
+                    intensityS: 14.4
+                    intensityT: 22
+                    lastMeterReading: 161237
+                    location:
+                      coordinates:
+                      - -3.164485591715449
+                      - 40.62785133667262
+                      type: Point
+                    maximumPowerAvailable: 10
+                    meterReadingPeriod: 60
+                    modelName: Simatic S7 1200
+                    reactivePowerR: 45
+                    reactivePowerS: 43.5
+                    reactivePowerT: 42
+                    refStreetlightGroup:
+                    - urn:ngsi-ld:StreetlightGroup:streetlightgroup:BG678
+                    - urn:ngsi-ld:StreetlightGroup:streetlightgroup:789
+                    workingMode: automatic
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Streetlighting/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Streetlighting/StreetlightControlCabinet/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:StreetlightControlCabinet:streetlightcontrolcabinet:A45HGJK
+                    type: StreetlightControlCabinet
+                    brandName:
+                      type: Property
+                      value: Siemens
+                    compliantWith:
+                      type: Property
+                      value:
+                      - IP54
+                    cupboardMadeOf:
+                      type: Property
+                      value: plastic
+                    dateLastProgramming:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2016-07-08T16:04:30.201Z'
+                    dateMeteringStarted:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2013-07-07T15:05:59.408Z'
+                    energyConsumed:
+                      type: Property
+                      value: 162456
+                    intensityR:
+                      type: Property
+                      value: 20.1
+                    intensityS:
+                      type: Property
+                      value: 14.4
+                    intensityT:
+                      type: Property
+                      value: 22
+                    lastMeterReading:
+                      type: Property
+                      value: 161237
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -3.164485591715449
+                        - 40.62785133667262
+                    maximumPowerAvailable:
+                      type: Property
+                      value: 10
+                    meterReadingPeriod:
+                      type: Property
+                      value: 60
+                    modelName:
+                      type: Property
+                      value: Simatic S7 1200
+                    reactivePowerR:
+                      type: Property
+                      value: 45
+                    reactivePowerS:
+                      type: Property
+                      value: 43.5
+                    reactivePowerT:
+                      type: Property
+                      value: 42
+                    refStreetlightGroup:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:StreetlightGroup:streetlightgroup:BG678
+                      - urn:ngsi-ld:StreetlightGroup:streetlightgroup:789
+                    workingMode:
+                      type: Property
+                      value: automatic
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Streetlighting/master/context.jsonld
+components:
+  schemas:
+    StreetlightControlCabinet:
+      $ref: https://smart-data-models.github.io/dataModel.Streetlighting/StreetlightControlCabinet/model.yaml#/StreetlightControlCabinet

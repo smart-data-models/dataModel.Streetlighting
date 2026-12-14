@@ -1,52 +1,121 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    StreetlightModel: 
-      $ref: "https://smart-data-models.github.io/dataModel.Streetlighting/StreetlightModel/model.yaml#/StreetlightModel"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Streetlighting/StreetlightModel/swagger.yaml
 info:
-  description:  |
-    A Street light model
   title: StreetlightModel
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - StreetlightModel
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Streetlighting/StreetlightModel/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Streetlighting/StreetlightModel/examples/example-normalized.jsonld"
+  description: A Street light model
+  version: 0.0.1
+externalDocs:
+  description: StreetlightModel data model
+  url: https://github.com/smart-data-models/dataModel.Streetlighting/tree/master/StreetlightModel
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getStreetlightModelEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - StreetlightModel
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/StreetlightModel'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Streetlighting/StreetlightModel/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:StreetlightModel:streetlightmodel:TubularNumana:ASR42CG:HPS:100
+                    type: StreetlightModel
+                    category:
+                    - postTop
+                    colorRenderingIndex: 25
+                    colorTemperature: 3000
+                    columnColor: green
+                    columnModelName: 01 TUBULAR P/T 6M NUMANA
+                    lampBrandName: Philips
+                    lampModelName: SON-T
+                    lampTechnology: HPS
+                    lanternManufacturerName: Indal WRTL
+                    lanternModelName: ASR42CG
+                    luminousFlux: 2300
+                    name: Tubular Numana 6M - ASR42CG - Son-T 100
+                    powerConsumption: 100
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Streetlighting/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Streetlighting/StreetlightModel/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:StreetlightModel:streetlightmodel:TubularNumana:ASR42CG:HPS:100
+                    type: StreetlightModel
+                    category:
+                      type: Property
+                      value:
+                      - postTop
+                    colorRenderingIndex:
+                      type: Property
+                      value: 25
+                    colorTemperature:
+                      type: Property
+                      value: 3000
+                    columnColor:
+                      type: Property
+                      value: green
+                    columnModelName:
+                      type: Property
+                      value: 01 TUBULAR P/T 6M NUMANA
+                    lampBrandName:
+                      type: Property
+                      value: Philips
+                    lampModelName:
+                      type: Property
+                      value: SON-T
+                    lampTechnology:
+                      type: Property
+                      value: HPS
+                    lanternManufacturerName:
+                      type: Property
+                      value: Indal WRTL
+                    lanternModelName:
+                      type: Property
+                      value: ASR42CG
+                    luminousFlux:
+                      type: Property
+                      value: 2300
+                    name:
+                      type: Property
+                      value: Tubular Numana 6M - ASR42CG - Son-T 100
+                    powerConsumption:
+                      type: Property
+                      value: 100
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Streetlighting/master/context.jsonld
+components:
+  schemas:
+    StreetlightModel:
+      $ref: https://smart-data-models.github.io/dataModel.Streetlighting/StreetlightModel/model.yaml#/StreetlightModel
