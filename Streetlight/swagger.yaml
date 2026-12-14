@@ -1,52 +1,205 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Streetlight: 
-      $ref: "https://smart-data-models.github.io/dataModel.Streetlighting/Streetlight/model.yaml#/Streetlight"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Streetlighting/Streetlight/swagger.yaml
 info:
-  description:  |
-    A Street light
   title: Streetlight
-  version: "0.2.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Streetlight
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Streetlighting/Streetlight/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Streetlighting/Streetlight/examples/example-normalized.jsonld"
+  description: A Street light
+  version: 0.2.1
+externalDocs:
+  description: Streetlight data model
+  url: https://github.com/smart-data-models/dataModel.Streetlighting/tree/master/Streetlight
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getStreetlightEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Streetlight
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Streetlight'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Streetlighting/Streetlight/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Streetlight:streetlight:guadalajara:4567
+                    type: Streetlight
+                    areaServed: Roundabouts city entrance
+                    circuit: C-456-A467
+                    controllingMethod: individual
+                    current: 250
+                    dateLastLampChange: '2016-07-08T08:02:21.753Z'
+                    lifetimeMotionDetected: 4147
+                    lifetimePowerConsumption: 93.4
+                    deviceInfo:
+                      rfID: '5634684'
+                      deviceBatteryStatus: Connected
+                      deviceName: SL1
+                      deviceID: '43'
+                      measurand: '6'
+                      deviceSimNumber: '6755375727'
+                      deviceModel:
+                        brandName: abc
+                        manufacturerName: xyz
+                        modelName: SL1
+                        modelURL: www.abcstreetlight.com
+                    feederID: F1
+                    feederPillarNum: '70'
+                    lanternHeight: 10
+                    location:
+                      coordinates:
+                      - -3.164485591715449
+                      - 40.62785133667262
+                      type: Point
+                    locationCategory: centralIsland
+                    municipalityInfo:
+                      district: Bangalore Urban
+                      ulbName: BMC
+                      cityID: '23'
+                      stateName: Karnataka
+                      cityName: Bangalore
+                      zoneID: '2'
+                      wardNum: 4
+                    observationDateTime: '2021-01-11T15:51:02+05:30'
+                    powerConsumption: 10
+                    powerFactor: 0.7
+                    powerRating: 5
+                    powerState: 'off'
+                    refStreetlightGroup: urn:ngsi-ld:StreetlightGroup:streetlightgroup:G345
+                    refStreetlightModel: urn:ngsi-ld:StreetlightModel:streetlightmodel:STEEL_Tubular_10m
+                    status: ok
+                    streetPoleNum: '2'
+                    voltage: 50
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Streetlighting/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Streetlighting/Streetlight/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Streetlight:streetlight:guadalajara:4567
+                    type: Streetlight
+                    areaServed:
+                      type: Property
+                      value: Roundabouts city entrance
+                    circuit:
+                      type: Property
+                      value: C-456-A467
+                    controllingMethod:
+                      type: Property
+                      value: individual
+                    current:
+                      type: Property
+                      value: 250
+                    dateLastLampChange:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2016-07-08T08:02:21.753Z'
+                    feederID:
+                      type: Property
+                      value: F1
+                    feederPillarNum:
+                      type: Property
+                      value: '70'
+                    lanternHeight:
+                      type: Property
+                      value: 10
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -3.164485591715449
+                        - 40.62785133667262
+                    locationCategory:
+                      type: Property
+                      value: centralIsland
+                    municipalityInfo:
+                      type: Property
+                      value:
+                        district: Bangalore Urban
+                        ulbName: BMC
+                        cityId: '23'
+                        stateName: Karnataka
+                        cityName: Bangalore
+                        zoneId: '2'
+                        wardNum: 4
+                      deviceInfo:
+                        type: Property
+                        value:
+                          rfId: '5634684'
+                          deviceBatteryStatus: Connected
+                          deviceName: SL1
+                          deviceId: '43'
+                          measurand: '6'
+                          deviceSimNumber: '6755375727'
+                          deviceModel:
+                            brandName: abc
+                            manufacturerName: xyz
+                            modelName: SL1
+                            modelURL: www.abcstreetlight.com
+                    observationDateTime:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2021-01-11T15:51:02+05:30'
+                    powerConsumption:
+                      type: Property
+                      value: 10
+                    powerFactor:
+                      type: Property
+                      value: 0.7
+                    powerRating:
+                      type: Property
+                      value: 5
+                    powerState:
+                      type: Property
+                      value: 'off'
+                    refStreetlightGroup:
+                      type: Relationship
+                      object: urn:ngsi-ld:StreetlightGroup:streetlightgroup:G345
+                    refStreetlightModel:
+                      type: Relationship
+                      object: urn:ngsi-ld:StreetlightModel:streetlightmodel:STEEL_Tubular_10m
+                    status:
+                      type: Property
+                      value: ok
+                    streetPoleNum:
+                      type: Property
+                      value: '2'
+                    voltage:
+                      type: Property
+                      value: 50
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Streetlighting/master/context.jsonld
+components:
+  schemas:
+    Streetlight:
+      $ref: https://smart-data-models.github.io/dataModel.Streetlighting/Streetlight/model.yaml#/Streetlight

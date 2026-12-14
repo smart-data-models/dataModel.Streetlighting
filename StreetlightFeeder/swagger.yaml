@@ -1,52 +1,155 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    StreetlightFeeder: 
-      $ref: "https://smart-data-models.github.io/dataModel.Streetlighting/StreetlightFeeder/model.yaml#/StreetlightFeeder"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Streetlighting/StreetlightFeeder/swagger.yaml
 info:
-  description:  |
-    A streetlight control panel Data Model.
   title: StreetlightFeeder
-  version: "0.0.2"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - StreetlightFeeder
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Streetlighting/StreetlightFeeder/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Streetlighting/StreetlightFeeder/examples/example-normalized.jsonld"
+  description: A streetlight control panel Data Model.
+  version: 0.0.2
+externalDocs:
+  description: StreetlightFeeder data model
+  url: https://github.com/smart-data-models/dataModel.Streetlighting/tree/master/StreetlightFeeder
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getStreetlightFeederEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - StreetlightFeeder
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/StreetlightFeeder'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Streetlighting/StreetlightFeeder/examples/example.jsonld'
+                  value:
+                  - id: https://smart-data-models.github.io/dataModel.Streetlighting/StreetLightFeeder/schema.json
+                    type: StreetlightFeeder
+                    activePower:
+                    - 120
+                    - 200
+                    - 150
+                    deviceInfo:
+                      rfId: '5634684'
+                      deviceBatteryStatus: Connected
+                      deviceName: SL1
+                      deviceId: '43'
+                      measurand: '6'
+                      deviceSimNumber: '6755375727'
+                      deviceModel:
+                        brandName: abc
+                        manufacturerName: xyz
+                        modelName: SL1
+                        modelURL: www.abcstreetlight.com
+                    numStreetlight: 45
+                    observationDateTime: '2021-03-11T15:51:02+05:30'
+                    phaseCurrent:
+                    - 25
+                    - 28
+                    - 30
+                    phaseVoltage:
+                    - 240
+                    - 120
+                    - 50
+                    powerState: 'ON'
+                    reactivePower:
+                    - 25
+                    - 28
+                    - 30
+                    totalActivePower: 30
+                    totalReactivePower: 200
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.Streetlighting/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Streetlighting/StreetlightFeeder/examples/example-normalized.jsonld'
+                  value:
+                  - id: https://smart-data-models.github.io/dataModel.Streetlighting/StreetLightFeeder/schema.json
+                    type: StreetlightFeeder
+                    activePower:
+                      type: Property
+                      value:
+                      - 120
+                      - 200
+                      - 150
+                    deviceInfo:
+                      type: Property
+                      value:
+                        rfId: '5634684'
+                        deviceBatteryStatus: Connected
+                        deviceName: SL1
+                        deviceId: '43'
+                        measurand: '6'
+                        deviceSimNumber: '6755375727'
+                        deviceModel:
+                          brandName: abc
+                          manufacturerName: xyz
+                          modelName: SL1
+                          modelURL: www.abcstreetlight.com
+                    numStreetlight:
+                      type: Property
+                      value: 45
+                    observationDateTime:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2021-03-11T15:51:02+05:30'
+                    phaseCurrent:
+                      type: Property
+                      value:
+                      - 25
+                      - 28
+                      - 30
+                    phaseVoltage:
+                      type: Property
+                      value:
+                      - 240
+                      - 120
+                      - 50
+                    powerState:
+                      type: Property
+                      value: 'ON'
+                    reactivePower:
+                      type: Property
+                      value:
+                      - 25
+                      - 28
+                      - 30
+                    totalActivePower:
+                      type: Property
+                      value: 30
+                    totalReactivePower:
+                      type: Property
+                      value: 200
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.Streetlighting/context.jsonld
+components:
+  schemas:
+    StreetlightFeeder:
+      $ref: https://smart-data-models.github.io/dataModel.Streetlighting/StreetlightFeeder/model.yaml#/StreetlightFeeder

@@ -7,7 +7,7 @@ Version: 0.0.2
 A streetlight control panel Data Model.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.Streetlighting/StreetlightFeeder/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.Streetlighting/StreetlightFeeder/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.Streetlighting/blob/master/StreetlightFeeder/doc/spec.md)
 

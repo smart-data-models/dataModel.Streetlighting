@@ -1,52 +1,131 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    StreetlightGroup: 
-      $ref: "https://smart-data-models.github.io/dataModel.Streetlighting/StreetlightGroup/model.yaml#/StreetlightGroup"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Streetlighting/StreetlightGroup/swagger.yaml
 info:
-  description:  |
-    A Street light group
   title: StreetlightGroup
-  version: "0.1.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - StreetlightGroup
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Streetlighting/StreetlightGroup/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Streetlighting/StreetlightGroup/examples/example-normalized.jsonld"
+  description: A Street light group
+  version: 0.1.1
+externalDocs:
+  description: StreetlightGroup data model
+  url: https://github.com/smart-data-models/dataModel.Streetlighting/tree/master/StreetlightGroup
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getStreetlightGroupEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - StreetlightGroup
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/StreetlightGroup'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Streetlighting/StreetlightGroup/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:StreetlightGroup:streetlightgroup:mycity:A12
+                    type: StreetlightGroup
+                    areaServed: Calle Comercial Centro
+                    circuitId: C-456-A467
+                    dateLastSwitchingOff: '2016-07-07T07:59:06.618Z'
+                    dateLastSwitchingOn: '2016-07-07T19:59:06.618Z'
+                    location:
+                      coordinates:
+                      - - - 100.0
+                          - 0.0
+                        - - 101.0
+                          - 1.0
+                      - - - 102.0
+                          - 2.0
+                        - - 103.0
+                          - 3.0
+                      type: MultiLineString
+                    powerState: 'on'
+                    refStreetlightCabinetController: urn:ngsi-ld:StreetlightCabinetController:cabinetcontroller:CC45A34
+                    switchingOnHours:
+                    - description: Christmas
+                      from: --11-30
+                      hours: Mo,Su 16:00-02:00
+                      to: --01-07
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Streetlighting/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Streetlighting/StreetlightGroup/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:StreetlightGroup:streetlightgroup:mycity:A12
+                    type: StreetlightGroup
+                    areaServed:
+                      type: Property
+                      value: Calle Comercial Centro
+                    circuitId:
+                      type: Property
+                      value: C-456-A467
+                    dateLastSwitchingOff:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2016-07-07T07:59:06.618Z'
+                    dateLastSwitchingOn:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2016-07-07T19:59:06.618Z'
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: MultiLineString
+                        coordinates:
+                        - - - 100.0
+                            - 0.0
+                          - - 101.0
+                            - 1.0
+                        - - - 102.0
+                            - 2.0
+                          - - 103.0
+                            - 3.0
+                    powerState:
+                      type: Property
+                      value: 'on'
+                    refStreetlightCabinetController:
+                      type: Relationship
+                      object: urn:ngsi-ld:StreetlightCabinetController:cabinetcontroller:CC45A34
+                    switchingOnHours:
+                      type: Property
+                      value:
+                      - hours: Mo,Su 16:00-02:00
+                        to: --01-07
+                        from: --11-30
+                        description: Christmas
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Streetlighting/master/context.jsonld
+components:
+  schemas:
+    StreetlightGroup:
+      $ref: https://smart-data-models.github.io/dataModel.Streetlighting/StreetlightGroup/model.yaml#/StreetlightGroup
