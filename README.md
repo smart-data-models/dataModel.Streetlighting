@@ -8,9 +8,9 @@ The following entity types are available:
 
 - [StreetlightControlCabinet](https://github.com/smart-data-models/dataModel.Streetlighting/blob/master/StreetlightControlCabinet/README.md). A Streetlight control cabinet
 
-- [StreetlightGroup](https://github.com/smart-data-models/dataModel.Streetlighting/blob/master/StreetlightGroup/README.md). A Street light group
-
 - [StreetlightFeeder](https://github.com/smart-data-models/dataModel.Streetlighting/blob/master/StreetlightFeeder/README.md). A streetlight control panel Data Model.
+
+- [StreetlightGroup](https://github.com/smart-data-models/dataModel.Streetlighting/blob/master/StreetlightGroup/README.md). A Street light group
 
 - [StreetlightModel](https://github.com/smart-data-models/dataModel.Streetlighting/blob/master/StreetlightModel/README.md). A Street light model
 
@@ -23,4 +23,8 @@ The following entity types are available:
 ### Contribution
 You can raise an [issue](https://github.com/smart-data-models/dataModel.Streetlighting/issues) or submit your [PR](https://github.com/smart-data-models/dataModel.Streetlighting/pulls) on existing data models
 
+### Stay up to date
 
+Get the latest updates on the data models on [smartdatamodels.org](https://smartdatamodels.org).
+
+Subscribe to the [newsletter](https://smartdatamodels.org/index.php/subscriptions-page/) to receive the updates by email.
